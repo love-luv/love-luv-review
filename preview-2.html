@@ -1,0 +1,600 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOVE.LUV | Reviews</title>
+<link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink:#e98bb4;
+  --pink-dark:#d66b9c;
+  --pink-soft:#fff1f7;
+  --cream:#fffaf7;
+  --gold:#e9b94f;
+  --text:#423a40;
+  --muted:#a49aa0;
+  --border:#f1e5eb;
+  --white:#fff;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--text);
+  font-family:'Prompt',sans-serif;
+  font-size:14px;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.container{
+  max-width:850px;
+  margin:auto;
+  padding:28px 22px 70px;
+}
+header{
+  text-align:center;
+  padding:20px 0 30px;
+}
+.logo{
+  color:var(--pink-dark);
+  font-size:32px;
+  font-weight:700;
+  letter-spacing:4px;
+}
+.tagline{
+  color:var(--muted);
+  letter-spacing:3px;
+  font-size:10px;
+  margin-top:4px;
+}
+.order{
+  display:block;
+  background:var(--pink);
+  color:white;
+  text-align:center;
+  padding:14px;
+  border-radius:12px;
+  text-decoration:none;
+  margin:5px 0 25px;
+  transition:.2s;
+}
+.order:hover{background:var(--pink-dark)}
+.summary{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:26px 15px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  text-align:center;
+  box-shadow:0 5px 22px #e5c8d51a;
+}
+.big-number{
+  font-size:39px;
+  color:var(--pink-dark);
+  font-weight:600;
+}
+.gold{color:var(--gold);letter-spacing:3px}
+.muted{color:var(--muted);font-size:12px}
+.section-title{
+  font-size:18px;
+  font-weight:600;
+  margin:35px 0 15px;
+}
+.card{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:23px;
+  box-shadow:0 5px 20px #e5c8d512;
+}
+label{
+  display:block;
+  margin:0 0 8px;
+  font-size:13px;
+  font-weight:500;
+}
+input,textarea,select{
+  display:block;
+  width:100%;
+  padding:12px;
+  border:1px solid var(--border);
+  border-radius:10px;
+  margin-bottom:18px;
+  outline:none;
+  background:white;
+  color:var(--text);
+}
+input:focus,textarea:focus,select:focus{
+  border-color:var(--pink);
+}
+textarea{resize:vertical;min-height:90px}
+.stars{
+  display:flex;
+  gap:8px;
+  margin:5px 0 20px;
+}
+.stars span{
+  color:#ddd;
+  font-size:34px;
+  cursor:pointer;
+}
+.stars span.active{color:var(--gold)}
+.primary{
+  background:var(--pink);
+  color:white;
+  border:0;
+  padding:13px;
+  border-radius:10px;
+  width:100%;
+}
+.primary:hover{background:var(--pink-dark)}
+.review{
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:18px;
+  margin-bottom:12px;
+}
+.review-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
+}
+.review-name{font-weight:500}
+.review-date{font-size:11px;color:var(--muted)}
+.review-text{
+  margin-top:10px;
+  line-height:1.8;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+}
+.empty{
+  padding:30px;
+  text-align:center;
+  color:var(--muted);
+  background:white;
+  border:1px solid var(--border);
+  border-radius:14px;
+}
+.admin-entry{
+  display:block;
+  text-align:center;
+  margin-top:45px;
+  color:#c6a7b7;
+  font-size:11px;
+  cursor:pointer;
+}
+.modal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:10;
+  background:#0007;
+  overflow:auto;
+  padding:20px 12px;
+}
+.modal-box{
+  max-width:580px;
+  margin:25px auto;
+  padding:24px;
+  border-radius:18px;
+  background:white;
+}
+.modal-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:20px;
+  font-size:19px;
+  font-weight:600;
+}
+.close{
+  border:0;
+  background:none;
+  font-size:25px;
+  color:#999;
+}
+.admin-tabs{
+  display:flex;
+  gap:8px;
+  margin-bottom:20px;
+}
+.tab{
+  flex:1;
+  border:1px solid var(--border);
+  border-radius:9px;
+  padding:10px 5px;
+  background:white;
+  font-size:12px;
+}
+.tab.active{background:var(--pink-soft);color:var(--pink-dark);border-color:var(--pink)}
+.admin-item{
+  border:1px solid var(--border);
+  padding:13px;
+  border-radius:10px;
+  margin:10px 0;
+}
+.delete{
+  border:0;
+  color:#d65b71;
+  background:#fff0f1;
+  border-radius:7px;
+  padding:7px 12px;
+  float:right;
+}
+.small-note{font-size:11px;color:var(--muted);line-height:1.7}
+.hidden{display:none!important}
+@media(max-width:500px){
+  .container{padding:20px 15px 50px}
+  .logo{font-size:28px}
+  .card{padding:18px}
+  .summary{padding:20px 8px}
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+
+<header>
+  <div class="logo">LOVE.LUV</div>
+  <div class="tagline">CUSTOMER REVIEW</div>
+</header>
+
+<a class="order" id="orderButton" href="#" target="_blank" rel="noopener">
+  ♡ กดที่นี่เพื่อสั่งซื้อสินค้า ♡
+</a>
+
+<section class="summary">
+  <div>
+    <div class="big-number" id="average">0.0</div>
+    <div class="gold" id="averageStars">☆☆☆☆☆</div>
+    <div class="muted">คะแนนเฉลี่ย</div>
+  </div>
+  <div>
+    <div class="big-number" id="total">0</div>
+    <div class="muted">จำนวนรีวิวทั้งหมด</div>
+  </div>
+</section>
+
+<div class="section-title">♡ เขียนรีวิวให้เรา</div>
+
+<section class="card">
+  <form id="customerForm">
+    <label>ชื่อของคุณ</label>
+    <input id="customerName" maxlength="60" placeholder="ระบุชื่อ (ไม่บังคับ)">
+
+    <label>คะแนนความพึงพอใจ</label>
+    <div class="stars" id="starPicker">
+      <span data-value="1">★</span>
+      <span data-value="2">★</span>
+      <span data-value="3">★</span>
+      <span data-value="4">★</span>
+      <span data-value="5">★</span>
+    </div>
+
+    <label>ข้อความรีวิว</label>
+    <textarea id="customerMessage" maxlength="1000" placeholder="แบ่งปันประสบการณ์ของคุณ (ไม่บังคับ)"></textarea>
+
+    <button class="primary" type="submit">ส่งรีวิว ♡</button>
+  </form>
+</section>
+
+<div class="section-title">รีวิวจากลูกค้า ♡</div>
+<section id="reviewList"></section>
+
+<div class="admin-entry" onclick="openAdmin()">ADMIN LOGIN</div>
+
+</main>
+
+<!-- ADMIN -->
+<div class="modal" id="adminModal">
+  <div class="modal-box">
+    <div class="modal-head">
+      <span>LOVE.LUV Admin</span>
+      <button class="close" onclick="closeAdmin()">×</button>
+    </div>
+
+    <section id="adminLogin">
+      <p class="small-note">เข้าสู่ระบบผู้ดูแลเว็บไซต์</p>
+      <label>อีเมลแอดมิน</label>
+      <input type="email" id="adminEmail" placeholder="Admin email">
+      <label>รหัสผ่าน</label>
+      <input type="password" id="adminPassword" placeholder="Password">
+      <button class="primary" onclick="adminLogin()">เข้าสู่ระบบ</button>
+      <p class="small-note">ระบบล็อกอินจะเชื่อม Supabase Auth ในขั้นตอนถัดไป</p>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+
+      <div class="admin-tabs">
+        <button class="tab active" onclick="showTab('manage',this)">รีวิว</button>
+        <button class="tab" onclick="showTab('setting',this)">ตั้งค่า</button>
+      </div>
+
+      <div id="manageTab">
+        <h3>เพิ่มรีวิว</h3>
+        <label>ชื่อลูกค้า</label>
+        <input id="aName" placeholder="Customer">
+
+        <label>คะแนน</label>
+        <select id="aRating">
+          <option value="5">5 ดาว</option>
+          <option value="4">4 ดาว</option>
+          <option value="3">3 ดาว</option>
+          <option value="2">2 ดาว</option>
+          <option value="1">1 ดาว</option>
+        </select>
+
+        <label>ข้อความ</label>
+        <textarea id="aMessage" placeholder="ข้อความรีวิว"></textarea>
+
+        <label>วันที่รีวิว</label>
+        <input id="aDate" type="date">
+
+        <button class="primary" onclick="addReview()">+ เพิ่มรีวิว</button>
+
+        <hr style="border:0;border-top:1px solid var(--border);margin:25px 0">
+
+        <h3>เพิ่มข้อมูลรีวิวจริงหลายรายการ</h3>
+        <label>จำนวนรายการ</label>
+        <input id="bulkCount" type="number" min="1" max="100" value="5">
+
+        <label>คะแนน</label>
+        <select id="bulkRating">
+          <option value="5">5 ดาว</option>
+          <option value="4">4 ดาว</option>
+          <option value="3">3 ดาว</option>
+          <option value="2">2 ดาว</option>
+          <option value="1">1 ดาว</option>
+        </select>
+
+        <label>วันที่เริ่มต้น</label>
+        <input type="date" id="bulkStart">
+        <label>วันที่สิ้นสุด</label>
+        <input type="date" id="bulkEnd">
+
+        <button class="primary" onclick="bulkAdd()">เพิ่มรายการ</button>
+        <p class="small-note">สำหรับนำเข้าจำนวนรีวิวจริง โดยใช้ชื่อ Customer และสุ่มวันที่ในช่วงที่กำหนด</p>
+
+        <h3>รายการรีวิวทั้งหมด</h3>
+        <div id="adminReviews"></div>
+      </div>
+
+      <div id="settingTab" class="hidden">
+        <h3>ตั้งค่าปุ่มสั่งซื้อ</h3>
+        <label>ลิงก์สั่งซื้อ</label>
+        <input id="orderURL" placeholder="https://...">
+        <button class="primary" onclick="saveOrder()">บันทึกลิงก์</button>
+      </div>
+
+      <button class="tab" style="width:100%;margin-top:20px" onclick="adminLogout()">ออกจากระบบ</button>
+    </section>
+  </div>
+</div>
+
+<script>
+/*
+  FUTURE BACKEND:
+  - Supabase Auth
+  - Supabase Database
+  - Row Level Security
+  - Admin-only insert/update/delete
+
+  ห้ามใส่รหัสผ่านจริงหรือ service_role key ในไฟล์นี้
+*/
+
+const STORE_KEY = "loveluv_reviews_v2";
+const LINK_KEY = "loveluv_order_v2";
+
+let reviews = JSON.parse(localStorage.getItem(STORE_KEY)||"[]");
+let selectedRating = 5;
+
+// Backend ยังไม่เชื่อมต่อ
+let adminAuthenticated = false;
+
+function today(){
+  const d = new Date();
+  return new Date(d.getTime()-d.getTimezoneOffset()*60000)
+    .toISOString().slice(0,10);
+}
+
+function save(){
+  localStorage.setItem(STORE_KEY,JSON.stringify(reviews));
+}
+
+function setRating(n){
+  selectedRating = Number(n);
+  document.querySelectorAll("#starPicker span").forEach(s=>{
+    s.classList.toggle("active",Number(s.dataset.value)<=n);
+  });
+}
+
+document.querySelectorAll("#starPicker span").forEach(s=>{
+  s.onclick=()=>setRating(s.dataset.value);
+});
+
+setRating(5);
+
+function render(){
+  reviews.sort((a,b)=>b.date.localeCompare(a.date));
+
+  const count=reviews.length;
+  const avg=count?reviews.reduce((s,r)=>s+Number(r.rating),0)/count:0;
+
+  document.getElementById("average").textContent=avg.toFixed(1);
+  document.getElementById("total").textContent=count.toLocaleString("th-TH");
+  document.getElementById("averageStars").textContent=
+    "★".repeat(Math.round(avg))+"☆".repeat(5-Math.round(avg));
+
+  const list=document.getElementById("reviewList");
+  list.replaceChildren();
+
+  if(!count){
+    const empty=document.createElement("div");
+    empty.className="empty";
+    empty.textContent="ยังไม่มีรีวิว ♡ มาเป็นคนแรกที่รีวิวให้เรานะคะ";
+    list.append(empty);
+  }
+
+  reviews.forEach(r=>{
+    const item=document.createElement("article");
+    item.className="review";
+
+    const head=document.createElement("div");
+    head.className="review-head";
+
+    const name=document.createElement("div");
+    name.className="review-name";
+    name.textContent=r.name||"Customer";
+
+    const date=document.createElement("div");
+    date.className="review-date";
+    date.textContent=formatDate(r.date);
+
+    head.append(name,date);
+
+    const stars=document.createElement("div");
+    stars.className="gold";
+    stars.textContent="★".repeat(r.rating)+"☆".repeat(5-r.rating);
+
+    item.append(head,stars);
+
+    if(r.message){
+      const message=document.createElement("div");
+      message.className="review-text";
+      message.textContent=r.message;
+      item.append(message);
+    }
+
+    list.append(item);
+  });
+
+  renderAdminReviews();
+}
+
+function formatDate(s){
+  if(!s)return "";
+  const [y,m,d]=s.split("-");
+  return `${d}/${m}/${y}`;
+}
+
+document.getElementById("customerForm").onsubmit=e=>{
+  e.preventDefault();
+
+  reviews.push({
+    id:crypto.randomUUID(),
+    name:document.getElementById("customerName").value.trim()||"Customer",
+    rating:selectedRating,
+    message:document.getElementById("customerMessage").value.trim(),
+    date:today()
+  });
+
+  save();
+  e.target.reset();
+  setRating(5);
+  render();
+  alert("ขอบคุณสำหรับรีวิวค่ะ ♡");
+};
+
+function openAdmin(){
+  document.getElementById("adminModal").style.display="block";
+}
+function closeAdmin(){
+  document.getElementById("adminModal").style.display="none";
+}
+
+function adminLogin(){
+  alert("ระบบ Admin ยังไม่เชื่อม Supabase Auth จึงยังไม่สามารถเข้าสู่ระบบได้ค่ะ");
+}
+
+function adminLogout(){
+  adminAuthenticated=false;
+  document.getElementById("adminPanel").classList.add("hidden");
+  document.getElementById("adminLogin").classList.remove("hidden");
+}
+
+function showTab(tab,button){
+  document.getElementById("manageTab").classList.toggle("hidden",tab!=="manage");
+  document.getElementById("settingTab").classList.toggle("hidden",tab!=="setting");
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  button.classList.add("active");
+}
+
+function requireAdmin(){
+  if(!adminAuthenticated){
+    alert("กรุณาเชื่อมต่อระบบ Admin Auth ก่อน");
+    return false;
+  }
+  return true;
+}
+
+function addReview(){
+  if(!requireAdmin())return;
+}
+
+function bulkAdd(){
+  if(!requireAdmin())return;
+}
+
+function renderAdminReviews(){
+  const list=document.getElementById("adminReviews");
+  list.replaceChildren();
+
+  reviews.forEach(r=>{
+    const item=document.createElement("div");
+    item.className="admin-item";
+
+    const info=document.createElement("div");
+    info.textContent=`${r.name} | ${r.rating} ดาว | ${formatDate(r.date)}`;
+
+    const del=document.createElement("button");
+    del.className="delete";
+    del.textContent="ลบ";
+    del.onclick=()=>deleteReview(r.id);
+
+    item.append(info,del);
+    list.append(item);
+  });
+}
+
+function deleteReview(id){
+  if(!requireAdmin())return;
+}
+
+function saveOrder(){
+  if(!requireAdmin())return;
+
+  const url=document.getElementById("orderURL").value.trim();
+  if(url&&!/^https?:\/\//i.test(url)){
+    alert("กรุณาใส่ URL ที่ถูกต้อง");
+    return;
+  }
+
+  localStorage.setItem(LINK_KEY,url);
+  loadOrder();
+  alert("บันทึกลิงก์แล้ว");
+}
+
+function loadOrder(){
+  const url=localStorage.getItem(LINK_KEY)||"#";
+  document.getElementById("orderButton").href=url;
+  document.getElementById("orderURL").value=url==="#"?"":url;
+}
+
+document.getElementById("aDate").value=today();
+document.getElementById("bulkStart").value=today();
+document.getElementById("bulkEnd").value=today();
+
+loadOrder();
+render();
+</script>
+
+</body>
+</html>
